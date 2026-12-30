@@ -1,0 +1,67 @@
+{
+  "01-Code.zip": {
+    "size": 2798664,
+    "members": 1338,
+    "sha256": "0f95998123f710d8bb42785cb15fe66dd3086d2419941d7239f0be6bb33fd5ce"
+  },
+  "02-Models.zip": {
+    "size": 14454556,
+    "members": 16,
+    "sha256": "30f046a03d132717496dd2d6f3730cbe54c098236f25bbf926c6cc56aa650724"
+  },
+  "03-Sound.zip": {
+    "size": 19242750,
+    "members": 11,
+    "sha256": "9a79085fc5813503fe8044466873c23d4445b77e8dbcae4c15b20df28075225c"
+  },
+  "04-Artwork.zip": {
+    "size": 17595796,
+    "members": 114,
+    "sha256": "ae6d4bbf98522bf818d2d88ed36dbe8b64c5ae7d2a932d11bd59cdbac34182db"
+  },
+  "05-Gestures.zip": {
+    "size": 11819213,
+    "members": 7,
+    "sha256": "5ea580c01e325d8a96f53ab8a9e59f5f51477361a112fc8a59c4f21470109a67"
+  },
+  "06-Design.zip": {
+    "size": 19246619,
+    "members": 445,
+    "sha256": "effb9b7f81ff18ab6bab99aa285025d24d760e91e18e991eb10b7a6ab8eced8e"
+  },
+  "06-Design-2.zip": {
+    "size": 17915680,
+    "members": 20,
+    "sha256": "d20f5326e8ade5370ffd3a43365d84ba1ebd0b87870ec859c0660e6a84cc20f6"
+  },
+  "07-Blender.zip": {
+    "size": 20650468,
+    "members": 14,
+    "sha256": "77a04203744807f5b34368fa5c9ddc144f6feb36dd668dcc354127370b87a523"
+  },
+  "07-Blender-2.zip": {
+    "size": 19940514,
+    "members": 13,
+    "sha256": "563c7a7d4869888c7eea33893e149897a081e36cf6c18f9dc9a618c63ce195a0"
+  },
+  "07-Blender-3.zip": {
+    "size": 19115904,
+    "members": 13,
+    "sha256": "6e385658737c1d543496be11ea2fe67cf075e6935261440acb04cb0bf4da4e8f"
+  },
+  "07-Blender-4.zip": {
+    "size": 15870388,
+    "members": 7,
+    "sha256": "f3f6170900cbc95c1dc7ea23613f0c4f8858dd98c365dd872bfe9fe9417b5603"
+  },
+  "08-Lights.zip": {
+    "size": 18463101,
+    "members": 67,
+    "sha256": "f4e3d85409b6d262e918b8e8c7a990ef0196ffbbd1f8e3175cc8c5d404725301"
+  },
+  "08-Lights-2.zip": {
+    "size": 5650611,
+    "members": 3,
+    "sha256": "9cee66071475bbb25002f6b07a1e9a3395a45a45d5d8c3f818fb281746491b1d"
+  }
+}
