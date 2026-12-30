@@ -1,0 +1,70 @@
+/* Film typography and luminance: one photographic galaxy supplies the entire opening. */
+#deepSpace{inset:0;background:radial-gradient(ellipse at 53% 48%,#0b101b 0%,#060a12 52%,#03060c 100%)}
+#scenery{clip-path:none;mask-image:none;background:transparent;opacity:var(--room-light)}
+#scenery:before{opacity:var(--room-surround);background:linear-gradient(#17152488,#24160b88),url(room/workshop.webp) center / cover}
+#roomInterior{background-image:url(room/workshop.webp)}
+#roomDepth{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#roomToys{position:absolute;inset:0;pointer-events:none}
+#roomToys img{position:absolute;display:block;user-select:none}
+#rugShadow{opacity:var(--root-growth,1)}
+.stage[data-root=shoot] #roomHits [data-object=star],.stage[data-root=shoot] #roomHits [data-object=bauble]{visibility:hidden}
+#rugShadow{width:32%;height:7.8%;top:84.1%;background:radial-gradient(ellipse,#12060cd9,#270c13a8 27%,#25070544 47%,transparent 70%)}
+#railStage{opacity:var(--room-light);pointer-events:none}#railStage canvas{display:block;width:100%;height:100%}
+#approach{pointer-events:none}#whiteCut{position:absolute;inset:0;background:#fffaf3;opacity:var(--white-cut,0);z-index:2;pointer-events:none}
+#curtain{left:7.4%;bottom:13.5%;filter:none}
+#curtain h1{font-family:"STZhongsong","FangSong","Songti SC",SimSun,serif;font-size:clamp(48px,5.5vw,100px);font-weight:400;letter-spacing:.14em;color:#ffeedb;text-shadow:0 2px 18px #05070ccd}
+#curtain p.season{color:#e5cda5;letter-spacing:.40em;margin-bottom:12px;font-size:10px}
+#curtain p.gate-subtitle{font-size:clamp(36px,3.7vw,66px);color:#d4c1a8;margin:5px 0 19px;letter-spacing:.035em}
+#curtain .ignite{color:#fff0d5;background:#0d131bc2;border:1px solid #dbc5a88a;box-shadow:none;padding:10px 21px;font-size:13px;font-weight:400;letter-spacing:.16em}
+#curtain .ignite:hover{background:#33312bd4}
+#signature{position:absolute;right:2.7%;bottom:3.7%;z-index:3;pointer-events:none;font:clamp(9px,.82vw,13px)/1.3 Georgia,"Songti SC",SimSun,serif;letter-spacing:.075em;color:#f3dfc1c9;text-shadow:0 1px 5px #18100ccd}
+.stage[data-show=playing] #signature{opacity:.46}
+#codeHud,.stage[data-here=home] #codeHud{left:clamp(12px,2.9vw,64px);top:clamp(55px,8.7vh,106px);width:clamp(250px,30vw,550px);opacity:.72;color:#b8dacf;filter:drop-shadow(0 1px 2px #041017)}
+#codeHud #sourceReel,.stage[data-here=home] #codeHud #sourceReel{width:100%;height:clamp(160px,31vh,360px);font-size:clamp(9px,.83vw,14px);opacity:.74;mask-image:linear-gradient(0deg,transparent,#0009 16%,#000 43%,#000 90%,transparent),linear-gradient(90deg,#000 48%,#0008 78%,transparent)}
+#codeHud .scope-cap{width:83%;font-size:9px;padding:5px 6px;border-left:none;border-top:1px solid #b9dacb59;background:linear-gradient(90deg,#18342c82,transparent)}
+#codeHud .scope-base{width:70%;opacity:.63}#codeHud .scope-cap b{font-size:8px}
+.stage[data-here=home] #codeHud{opacity:.55}
+#roomHits [data-object=star]{left:var(--tip-x)!important;top:var(--tip-y)!important}
+#roomHits [data-object=bauble]{left:var(--ruby-x)!important;top:var(--ruby-y)!important}
+#dedication{top:86%;font-family:Explora,Georgia,serif}
+#railControls{position:absolute;bottom:69px;left:50%;transform:translateX(-50%);z-index:4;display:flex;gap:3px;padding:3px;border:1px solid #c4a27e77;border-radius:22px;background:#241f19ed}
+#railControls[hidden],.stage:not([data-here=home]) #railControls,.stage:not([data-show=live]) #railControls{display:none}
+#railControls button{border:0;border-radius:15px;background:transparent;color:#f0dbb8;padding:5px 12px;font-size:12px}
+#railControls button:hover,#railControls button[aria-pressed=true]{background:#60503a}
+.stage:has(#railControls:not([hidden])) #discoveryLine{bottom:110px}
+@media(max-width:760px){#codeHud,.stage[data-here=home] #codeHud{left:12px;top:54px;width:min(48vw,250px);opacity:.61}
+ #codeHud #sourceReel,.stage[data-here=home] #codeHud #sourceReel{font-size:8px;height:clamp(95px,17vh,165px)}
+ #curtain{left:8%;bottom:18%}#curtain h1{font-size:clamp(36px,9.1vw,60px)}#curtain p.gate-subtitle{font-size:38px}
+ #signature{bottom:auto;top:45px;right:12px;font-size:9px}}
+@media(max-aspect-ratio:117/100){#railControls{bottom:104px}.stage:has(#railControls:not([hidden])) #discoveryLine{bottom:139px}}
+@media(prefers-reduced-motion:reduce){#whiteCut{background:#ffebd4}}
+.stage[data-here=home] footer{bottom:max(5px,env(safe-area-inset-bottom));padding-block:3px}
+#railControls button:disabled{color:#a89a81;cursor:default}
+@media(min-aspect-ratio:118/100){
+ #railControls{top:clamp(50px,8vh,86px);bottom:auto;left:auto;right:2.5%;transform:none}
+ #discoveryLine,.stage:has(#railControls:not([hidden])) #discoveryLine{bottom:auto;top:clamp(46px,6vh,68px);font-family:"Songti SC",SimSun,serif;font-size:14px;background:#251b15e6}
+}
+@media(max-aspect-ratio:117/100){
+ #railControls button{padding:5px 8px}#railControls{white-space:nowrap}
+}
+#bookDlg,#treasureDlg,#bookDlg::backdrop,#treasureDlg::backdrop{
+ opacity:0;transition:opacity .62s ease,display .62s allow-discrete,overlay .62s allow-discrete;
+}
+#bookDlg[open],#treasureDlg[open],#bookDlg[open]::backdrop,#treasureDlg[open]::backdrop{opacity:1}
+#treasureStage{transform:translateY(1.6vh) scale(.94);transition:transform .62s cubic-bezier(.28,.03,.32,1)}
+#treasureDlg[open] #treasureStage{transform:none}
+@starting-style{
+ #bookDlg[open],#treasureDlg[open],#bookDlg[open]::backdrop,#treasureDlg[open]::backdrop{opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ #treasureStage,#bookDlg,#treasureDlg,#bookDlg::backdrop,#treasureDlg::backdrop{transition-duration:.1s}
+}
+.brand span,#curtain h1,#curtain p,#curtain .ignite,#dedication,#dedication small,#signature,
+#roomGuide h2,.panel h2,#treasureTitle,#discoveryLine,.stage:has(#railControls:not([hidden])) #discoveryLine,
+#roomCount,#giftCount,.text-btn #count,.gift-eyebrow{font-family:var(--interface-font)}
+.brand span{letter-spacing:.035em;font-weight:400}
+#curtain h1{line-height:1.16;letter-spacing:.055em;font-weight:400}
+#curtain p.gate-subtitle,#curtain p.season{font-family:var(--interface-font)}
+#curtain p.gate-subtitle{font-size:clamp(18px,1.8vw,31px);line-height:1.3;letter-spacing:.075em;font-weight:400;margin:9px 0 23px}
+#dedication{font-weight:300;font-size:clamp(18px,2.3vw,39px);line-height:1.05;letter-spacing:.035em}
+#dedication small{letter-spacing:.085em}

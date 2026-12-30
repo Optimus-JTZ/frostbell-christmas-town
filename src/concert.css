@@ -1,0 +1,37 @@
+@font-face{font-family:Explora;src:url(explora.ttf) format('truetype');font-display:swap}
+.stage{--margin:clamp(16px,3.5vw,66px);min-height:460px;background:#050d19}
+#scenery{position:absolute;inset:0;background:linear-gradient(0deg,#02060fa6,transparent 22%,#07101a08 65%,#01071235),url(winter-lake.webp) center 65%/cover no-repeat;pointer-events:none;will-change:transform,filter;transform-origin:50% 77%}
+header{height:68px;border:0;pointer-events:none;text-shadow:0 2px 10px #000}.brand{opacity:.87}.brand svg{width:23px;height:23px}.brand span{font-size:14px;font-weight:400;letter-spacing:.13em}.header-actions{pointer-events:auto;gap:12px}.header-actions .text-btn{font-size:12px;color:#eee2cb}.icon-btn{color:#ebdecc}
+#curtain{position:absolute;z-index:2;left:50%;top:48%;transform:translate(-50%,-50%);width:max-content;max-width:96%;text-align:center;transition:opacity .65s,filter .65s;filter:drop-shadow(0 6px 20px #000b)}
+#curtain h1{display:block;margin:10px 0 -2px;color:#fff1d7;font:400 clamp(76px,10vw,166px)/.85 Explora,Georgia,serif;letter-spacing:-.025em;text-shadow:0 0 32px #ffc88337}
+#curtain p{font:13px/1.7 SimSun,"Songti SC",serif;color:#ebdec6;letter-spacing:.2em;margin:18px auto 31px}
+.engraving{display:flex;gap:14px;align-items:center;justify-content:center;color:#f3d9a1}.engraving span{width:40px;height:1px;background:linear-gradient(90deg,transparent,#dfc188)}.engraving span:last-child{transform:rotate(180deg)}
+.ignite{display:inline-flex;align-items:center;gap:10px;border:1px solid #e8c897a8;background:linear-gradient(130deg,#eeddbe,#cfad76);color:#302820;border-radius:30px;padding:12px 24px;font:600 14px/1.3 "Microsoft YaHei UI",sans-serif;letter-spacing:.09em;box-shadow:0 4px 30px #10202d99}.ignite:hover{filter:brightness(1.1)}
+.stage:not([data-show=idle]):not([data-show=loading]) #curtain{opacity:0;filter:blur(5px);pointer-events:none}
+#dedication{position:absolute;left:50%;top:80%;transform:translate(-50%,-20%);opacity:0;pointer-events:none;text-align:center;white-space:nowrap;font:400 clamp(46px,5vw,85px)/.78 Explora,Georgia,serif;color:#fff3d9;text-shadow:0 2px 15px #18100c,0 0 22px #ffd68a55}
+#dedication small{display:block;margin:10px auto 0;font:11px/1.2 SimSun,serif;color:#f1dbb8;letter-spacing:.25em}
+footer{bottom:16px;width:max-content;max-width:calc(100% - 20px);height:auto;margin:auto;border:1px solid #a8b0b638;border-radius:32px;padding:6px 14px 6px 6px;gap:12px;background:linear-gradient(110deg,#15222dcf,#0d1520e8);box-shadow:0 8px 45px #02060c60;backdrop-filter:blur(14px);transition:opacity .6s,transform .6s}
+.stage:not([data-show=live]) footer{opacity:0;transform:translateY(8px);pointer-events:none}
+#ornaments{transition:opacity .8s}.stage:not([data-show=live]) #ornaments{opacity:0;pointer-events:none}
+footer .intro-actions{position:static;transform:none;margin:0;gap:5px}
+footer .btn{height:32px;background:transparent;border:0;color:#f0e4cd;font-size:12px;padding:0 8px;font-weight:400}
+footer .btn:hover{background:#fff1}.switch{padding:2px;background:#0409115f;border-color:#bac3ca20}.switch button{padding:6px 11px;font-size:12px}.switch button[aria-pressed=true]{color:#f2ddba;background:#dec69b25}
+.footer-end{gap:6px;margin-left:0}.mouse-tip,.cam-status{display:none}.text-btn{font-size:12px}
+.equalizer{height:14px;display:inline-flex;align-items:center;gap:2px}.equalizer i{display:block;width:2px;background:#ebcf9e;height:4px}.equalizer i:nth-child(2){height:12px}.equalizer i:nth-child(3){height:8px}.equalizer i:nth-child(4){height:5px}#music[aria-pressed=false] i{height:2px;background:#989fad}
+.stage[data-show=playing] header .brand{opacity:0}.stage[data-show=playing] .header-actions{opacity:.45}.stage[data-show=playing] .header-actions:hover,.stage[data-show=playing] .header-actions:focus-within{opacity:1}#cameraView{top:75px}.toast{bottom:83px}
+@media(max-width:760px){.stage{min-height:480px}header{height:51px}.brand{gap:5px}.brand span{font-size:12px}.brand svg{width:18px;height:18px}.header-actions{gap:4px}#curtain h1{font-size:clamp(59px,14.8vw,105px)}#curtain p{font-size:11px;margin:15px auto 24px}#dedication{top:79%;font-size:53px}#dedication small{font-size:10px}
+footer{bottom:max(12px,env(safe-area-inset-bottom));left:4px;right:4px;padding:5px 6px;gap:3px}.switch button{padding:6px 7px;gap:3px}.switch button svg{width:14px}.footer-end{gap:1px}.footer-end .divider{display:none}.intro-actions .btn{padding:0 6px;gap:4px}.intro-actions .btn svg{width:15px}#help{width:24px}#cameraView{top:60px}}
+@media(max-width:420px){.switch button svg{display:none}.footer-end #album{font-size:0;gap:2px}.footer-end #album span{font-size:12px}}
+@media(max-height:520px) and (min-width:761px){.stage{min-height:330px}header{height:42px}footer{bottom:6px;padding-block:3px}#dedication{font-size:38px}#dedication small{display:none}}
+@media(prefers-reduced-motion:reduce){#curtain,footer{transition:none}}
+#sourceReel{position:absolute;z-index:1;top:clamp(50px,8.1vh,85px);left:clamp(14px,2.8vw,60px);width:min(26vw,410px);height:min(32vh,230px);overflow:hidden;pointer-events:none;user-select:none;color:#b8ced7;opacity:.63;font:clamp(8px,.80vw,12px)/1.54 Consolas,"Cascadia Mono",monospace;text-shadow:0 1px 3px #010811,0 0 5px #020912;mask-image:linear-gradient(0deg,transparent,#000 16%,#000 88%,transparent),linear-gradient(90deg,#000 41%,#000d 70%,transparent);mask-composite:intersect}
+#sourceReel>div{font-size:1.54em;line-height:1}
+#sourceReel>div>div{display:flex;white-space:pre;height:1.54em;font-size:.64935em;line-height:1.54}
+#sourceReel i{flex:0 0 3.7ch;padding-right:1.1ch;font:inherit;color:#8199ac;opacity:.68;text-align:right}
+#sourceReel code{font:inherit}#sourceReel .keyword{color:#ddaaab}#sourceReel .number{color:#d6bf92}#sourceReel .string,#sourceReel .comment{color:#8eb2a7}#sourceReel .call{color:#a4d1dc}
+.stage[data-show=idle] #sourceReel{opacity:.42}
+@media(max-width:760px){#sourceReel{top:54px;left:12px;width:38vw;height:min(17vh,122px);font-size:8px;opacity:.5}}
+@media(max-height:520px){#sourceReel{top:39px;height:25vh}}
+#aura{position:absolute;inset:0;pointer-events:none}
+#aura{background:radial-gradient(ellipse at 51% 33%,#94e7eb35 0%,#9da3e323 19%,#727abb12 30%,transparent 52%),linear-gradient(112deg,transparent 30%,#d2c3ff13 45%,transparent 55%);mix-blend-mode:screen}
+#sourceReel{background:radial-gradient(ellipse at 25% 45%,#040b146b,transparent 76%)}

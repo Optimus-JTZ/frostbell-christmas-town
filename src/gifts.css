@@ -1,0 +1,65 @@
+.stage{background:radial-gradient(ellipse at 59% 38%,#16182a 0%,#080d1a 43%,#030710 86%)}
+#passage{mix-blend-mode:screen;pointer-events:none}#scenery{opacity:0}
+#curtain{text-align:left;left:7.2%;top:auto;bottom:11%;transform:none;max-width:84%}
+#curtain p.season,.gift-eyebrow{font:10px/1.6 Georgia,serif;letter-spacing:.28em;color:#dfc596}
+#curtain p.season{margin:0 0 14px}#curtain .season b{font-size:9px;margin-inline:7px}
+#curtain h1{font:400 clamp(42px,5.1vw,88px)/1.2 SimSun,"Songti SC",serif;letter-spacing:.12em;color:#fff0d7;margin:0;text-shadow:0 3px 25px #050815a1}
+#curtain p.gate-subtitle{font:400 clamp(32px,3.5vw,60px)/.95 Explora,Georgia,serif;letter-spacing:.02em;color:#f0d3a3;margin:3px 0 24px}
+.ignite{font-weight:500}.stage[data-show=idle] .brand,.stage[data-show=loading] .brand{opacity:0}
+#giftField{position:absolute;inset:0;pointer-events:none;z-index:2}
+.parcel{display:block;position:absolute;left:var(--x);top:var(--y);width:clamp(43px,calc(var(--s)*.082vw),124px);aspect-ratio:1;transform:translate(-50%,-88%);border:0;background:none;padding:0;pointer-events:auto;isolation:isolate;transition:opacity .65s,translate .7s;filter:drop-shadow(0 3px 2px #0206109c)}
+.parcel::before{content:"";position:absolute;bottom:-3%;left:-19%;width:138%;height:19%;border-radius:50%;background:radial-gradient(ellipse,#030914e0 13%,#091a2aa8 35%,#90a7bb4d 55%,transparent 72%);z-index:-1}
+.parcel-reflection{position:absolute;top:97%;left:2%;width:98%;height:82%;background:var(--paper) center bottom / contain no-repeat;transform:scaleY(-.42) skewX(-9deg);transform-origin:center 27%;opacity:.20;filter:blur(1.7px) saturate(.75);mask-image:linear-gradient(to top,#000,transparent 86%);pointer-events:none}
+#sourceReel{opacity:.45}
+.parcel-body,.parcel-lid{position:absolute;inset:0;background:var(--paper) center bottom / contain no-repeat;filter:brightness(.92) saturate(.92);transition:filter .2s,transform .42s}
+.parcel-body{clip-path:polygon(0 40%,100% 42%,100% 100%,0 100%)}
+.parcel-lid{clip-path:polygon(0 0,100% 0,100% 42.7%,0 40.7%);transform-origin:30% 40%}
+.parcel small{position:absolute;left:50%;top:100%;transform:translateX(-50%);white-space:nowrap;color:#f8e8c6;text-shadow:0 1px 4px black;font:11px/1.3 SimSun,serif;opacity:0;transition:opacity .2s}
+.parcel:is(:hover,:focus-visible,.aimed,.lifting) small{opacity:1}.parcel:is(:hover,:focus-visible,.aimed) :is(.parcel-body,.parcel-lid){filter:brightness(1.22) drop-shadow(0 0 5px #f5ce8980)}
+.parcel.lifting .parcel-lid{transform:translate(-8%,-38%) rotate(-14deg)}
+.parcel.unwrapped::after{content:"✧";color:#f8d890;font:13px Georgia;position:absolute;right:6%;top:2%;text-shadow:0 1px 3px #25303e}
+.stage:not([data-show=live]) .parcel{opacity:0;translate:0 -17px;pointer-events:none}
+.stage[data-show=live] .parcel{transition-delay:calc(mod(var(--s),7)*.04s)}
+#giftBook{color:#e3cb9d}#giftCount{font:11px Georgia;letter-spacing:.04em}
+.gift-book{width:min(670px,92vw);padding:25px}.gift-book .gift-eyebrow{margin:0 0 5px}.gift-book h2{margin:0 0 5px}.gift-book .panel-intro{margin:5px 0 14px}
+#giftGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#giftGrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;background:linear-gradient(150deg,#253744a1,#101c2c);border:1px solid #8d9a9d3d;border-radius:9px;padding:5px 3px 8px;color:#e7dece}
+#giftGrid button:hover,#giftGrid button:focus-visible{border-color:#d3bc92}#giftGrid img{display:block;width:100%;height:clamp(44px,7.4vh,80px);object-fit:contain}
+#giftGrid small{color:#c5a66c;font:10px SimSun,serif}#giftGrid span{font-size:12px}
+#secretEncore{margin-top:14px}
+#treasureDlg{position:fixed;inset:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;border:0;overflow:hidden;color:#f6ecd8;background:radial-gradient(ellipse at 50% 40%,#25344135,transparent 43%),linear-gradient(0deg,#051019d9,#060c1b30 68%,#050b1670)}
+#treasureDlg::backdrop{background:#0409199c;backdrop-filter:blur(4px)}
+#giftFX{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.close-treasure{position:absolute;right:4%;top:4%;z-index:4;color:#efdfc0;border:1px solid #c1b8a759;background:#172230a3}
+#treasureStage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:15px}
+#treasureStage button,#treasureStage form{pointer-events:auto}
+#treasureStage>.gift-eyebrow{margin:0 0 12px}
+#treasureObject{width:min(43vw,38vh,345px);height:min(43vw,38vh,345px);min-height:125px;min-width:125px;padding:0;border:0;background:radial-gradient(ellipse,#ffe1a91f,transparent 68%);border-radius:50%}
+#treasureObject img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 22px #0007);animation:buoy 4.8s ease-in-out infinite}
+@keyframes buoy{50%{transform:translateY(-5px) rotate(1deg)}}
+#treasureTitle{font:400 clamp(29px,3.3vw,58px)/1.2 SimSun,"Songti SC",serif;letter-spacing:.10em;margin:18px 0 6px;text-shadow:0 2px 8px #000b}
+#treasureStory{font-size:14px;line-height:1.65;color:#e3d8c5;margin:5px auto 18px;max-width:32em;text-shadow:0 2px 4px #10141a}
+.treasure-actions{display:flex;gap:9px}.treasure-actions .btn{border-radius:24px}
+#wishForm{width:min(350px,88vw);margin:0 0 12px}#wishForm label{display:block;color:#d7c49d;font-size:12px;text-align:left;margin-bottom:5px}#wishText{display:block;width:100%;font:14px/1.5 inherit;color:#fff4dd;background:#0b1525d6;border:1px solid #968d785e;border-radius:5px;padding:9px 12px}
+#afterComplete{color:#f6d9a4;margin-top:12px}#treasureDlg[data-gift="13"] #treasureStage{padding-top:35vh}
+.stage.discovering #reticle{visibility:hidden}
+@media(max-width:760px){
+  #curtain{left:8%;bottom:17%}#curtain h1{font-size:clamp(33px,9vw,60px)}#curtain p.gate-subtitle{font-size:38px;margin-bottom:18px}
+  #dedication{top:18%;font-size:42px}#dedication small{margin:7px auto;font-size:9px}
+  #giftField .parcel{display:none;top:83%;width:clamp(51px,15vw,86px)}
+  #giftField .parcel:nth-child(1),#giftField .parcel:nth-child(4),#giftField .parcel:nth-child(7),#giftField .parcel:nth-child(12){display:block}
+  #giftField .parcel:nth-child(1){left:14%}#giftField .parcel:nth-child(4){left:37%}#giftField .parcel:nth-child(7){left:63%}#giftField .parcel:nth-child(12){left:86%}
+  #giftField .parcel small{opacity:.8}#giftGrid{gap:5px}#giftGrid span{font-size:10px}
+  #giftBook{gap:3px;font-size:11px}#giftBook svg{display:none}#giftCount{font-size:10px}
+  footer .footer-end{gap:3px}footer .switch button{padding:5px}footer .intro-actions .btn{padding:0 4px}
+  #treasureObject{width:54vw;height:54vw;max-height:28vh}#treasureStory{font-size:12px}
+}
+@media(max-width:380px){footer #giftCount{display:none}}
+@media(max-width:480px){
+  footer button{white-space:nowrap}
+  footer .switch button{font-size:0;gap:0;width:27px;height:28px;justify-content:center;padding:0}
+  footer .switch button svg{display:block;width:16px;height:16px}
+  #giftBook{padding:6px 3px}
+}
+@media(max-width:350px){footer #import{font-size:0;gap:0;width:26px;justify-content:center}}
+@media(prefers-reduced-motion:reduce){#treasureObject img{animation:none}.parcel,.parcel-lid{transition:none}}

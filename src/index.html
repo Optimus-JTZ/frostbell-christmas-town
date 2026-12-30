@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080f1b">
+  <title>今夜，星星坐火车回家 · 2026 圣诞</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23dfbf82' d='M32 2l6 23 24 7-24 6-6 24-7-24-23-6 23-7z'/%3E%3C/svg%3E">
+  <link rel="preload" href="room/workshop.webp" as="image">
+  <link rel="preload" href="galaxy-dust.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="concert.css?v=carillon">
+  <link rel="stylesheet" href="gifts.css">
+  <link rel="stylesheet" href="homecoming.css?v=carillon">
+  <link rel="stylesheet" href="chamber.css">
+  <link rel="stylesheet" href="airmail.css?v=frostpost">
+  <link rel="stylesheet" href="night-ride.css">
+  <link rel="stylesheet" href="workshops.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 2.1 7.8L22 12l-7.9 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></symbol>
+    <symbol id="i-mark" viewBox="0 0 40 40"><path d="m20 2 2.3 14.5L34 9l-7.6 11L38 22l-14.2 1.5L20 38l-2.5-14.2L5 31l8-10L2 19l14.2-2z"/><circle cx="20" cy="20" r="12.5" stroke-dasharray="12 8 2 7"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="13" height="13" rx="3"/><path d="m15.5 10 5.5-3v10l-5.5-3z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.3"/><path d="m4 17 5-5 4 3 3-4 5 6"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><path d="m12 2-6 8h3L4 16h4l-3 3h14l-3-3h4l-5-6h3zM12 19v3"/></symbol>
+    <symbol id="i-orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="4.7" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="2.2"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.2a2.9 2.9 0 1 1 4.7 2.3c-1.4.9-2 1.2-2 2.8m0 2.1v.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  </defs></svg>
+  <main class="stage" id="stage" data-show="idle">
+    <div id="pocketSky" aria-hidden="true"></div>
+    <div id="deepSpace" aria-hidden="true"></div>
+    <div id="scenery" aria-hidden="true"><div class="room-frame" id="roomInterior"><canvas id="roomDepth" hidden></canvas><div id="roomToys"></div><div id="rugShadow"></div></div></div>
+    <div id="aura" aria-hidden="true"></div>
+    <canvas class="layer" id="sky" aria-hidden="true"></canvas>
+    <canvas class="layer" id="cosmos" aria-hidden="true"></canvas>
+    <canvas class="layer" id="passage" aria-hidden="true"></canvas>
+    <canvas class="layer" id="rootLight" aria-hidden="true"></canvas>
+    <canvas class="layer" id="needles" aria-hidden="true"></canvas>
+    <canvas class="layer" id="lights" aria-hidden="true"></canvas>
+    <div id="railStage" class="room-frame" aria-hidden="true"></div>
+    <canvas id="roomFx" class="room-frame" aria-hidden="true"></canvas>
+    <canvas id="approach" class="layer" aria-hidden="true"></canvas>
+    <canvas id="crownFire" class="layer" aria-hidden="true"></canvas>
+    <div id="whiteCut" aria-hidden="true"></div>
+    <canvas id="meteorPost" aria-hidden="true"></canvas>
+    <span id="postHint" hidden>轻点星空三次，召唤流星雨　✦　Meteor shower</span>
+    <div class="photo-layer" id="ornaments"></div>
+    <header>
+      <div class="brand"><svg aria-hidden="true"><use href="#i-mark"/></svg><span>今夜，星星坐火车回家</span><button id="roomRead" class="text-btn" hidden>听英语 <small lang="en">Listen</small></button></div>
+      <div class="header-actions">
+        <button class="text-btn" id="music" aria-pressed="true" aria-label="关闭音乐"><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="musicLabel">音乐开</span></button>
+        <button class="text-btn" id="visuals" title="画面与特效">画质</button><button class="text-btn" id="recordCabinet" data-record-cabinet title="场景选曲 · Music cabinet">选曲</button>
+        <button class="text-btn" id="effects" aria-pressed="true" title="互动音效 · Sound effects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></svg><span>音效开</span></button>
+        <button class="text-btn" id="resetPlay" title="重置玩法 · Start over">重置</button>
+        <button class="text-btn" id="replay" hidden>重播开场</button>
+        <button class="text-btn" id="skip" hidden>跳过开场</button>
+        <button class="icon-btn" id="fullscreen" aria-label="进入全屏" title="进入全屏"><svg><use href="#i-expand"/></svg></button>
+      </div>
+    </header>
+    <section id="curtain" aria-label="圣诞树音乐开场">
+      <p class="season"><i></i> THE NORTHBOUND <b>✦</b> 2026</p>
+      <h1 aria-label="今夜，星星坐火车回家"><svg aria-hidden="true" viewBox="-6 -7 739 255" xmlns="http://www.w3.org/2000/svg">
+ <defs><linearGradient id="ribbonInk" gradientUnits="userSpaceOnUse" x1="0" y1="41" x2="20" y2="251"><stop stop-color="#ffe4a8"/><stop offset=".38" stop-color="#fffae7"/><stop offset=".66" stop-color="#ffeac0"/><stop offset="1" stop-color="#edb45d"/></linearGradient>
+ <path id="polestar" d="M0-19Q1.5-2 14 0Q1 2 0 19Q-2 2-14 0Q-1-2 0-19"/></defs>
+ <g fill="url(#ribbonInk)" stroke="#ffe3ac" stroke-linejoin="round" stroke-width=".78"><path transform="translate(52 48) scale(.88) rotate(-6)" d="M-0.6 -43.1Q0.2 -41.9 2.6 -39.1Q3.8 -37.5 4.7 -37.1Q5.9 -35.1 4.2 -33.1Q3.8 -32.7 3.8 -32.7Q2.6 -31.1 -0.2 -26.7Q-6.6 -15.8 -14.6 -4.6Q-20.6 2.6 -32.6 11.8Q-33.8 13.0 -34.2 12.6Q-34.2 11.8 -33.0 10.6Q-19.4 -3.4 -9.8 -24.3Q-5.0 -33.9 -4.2 -35.1Q-3.0 -36.7 -3.8 -39.1Q-4.6 -39.9 -3.8 -42.3Q-3.8 -43.9 -2.6 -43.9Q-1.8 -44.3 -0.6 -43.1ZM-3.0 -16.6Q-5.0 -17.4 -2.6 -17.0Q2.2 -15.8 9.1 -11.8Q13.9 -9.0 17.9 -7.0Q25.9 -2.6 30.3 0.6Q35.9 5.8 33.5 8.6Q30.3 11.8 27.1 8.2Q23.9 5.4 19.5 2.6Q17.5 1.4 9.9 -5.0Q7.5 -7.0 7.1 -7.8Q2.2 -12.6 -3.0 -16.6ZM-3.8 -1.0Q0.6 0.2 3.0 1.4Q5.9 3.8 5.1 6.2Q1.4 9.4 -2.2 6.2Q-4.2 4.6 -5.8 1.8Q-7.0 0.2 -6.2 -0.6Q-5.8 -1.4 -3.8 -1.0ZM9.1 13.4Q12.7 13.4 15.5 15.4Q17.9 17.4 15.5 21.4Q11.1 28.3 8.7 29.9Q7.9 30.3 6.7 31.9Q5.9 32.7 5.1 33.5Q-1.0 38.3 -7.0 43.1Q-9.0 44.3 -9.4 43.9Q-9.8 43.5 -8.2 42.3Q3.4 26.7 7.5 17.8Q4.2 19.0 -3.8 23.9Q-15.0 28.7 -20.2 22.7Q-21.0 21.4 -20.6 20.6Q-20.2 20.2 -18.6 20.2Q-17.0 21.4 -13.4 19.8Q-7.4 16.6 0.2 15.0Q0.2 15.0 1.0 15.0Q4.7 14.6 9.1 13.4Z"/><path transform="translate(143 42) scale(.88) rotate(2)" d="M-0.8 -43.4Q6.1 -43.9 8.7 -41.7Q12.1 -40.0 10.4 -35.7Q8.2 -31.4 4.8 -32.7Q3.5 -33.1 1.8 -34.0Q0.5 -33.6 0.1 -34.0Q0.1 -34.0 1.4 -35.7Q2.2 -36.6 -1.6 -41.7Q-2.9 -42.6 -2.5 -43.0Q-2.5 -43.4 -0.8 -43.4ZM16.8 -30.1Q18.5 -28.0 16.4 -26.3Q8.7 -23.7 0.5 -14.3Q-7.6 -4.4 -13.6 2.4Q-14.9 4.2 -15.3 4.6Q-8.1 5.0 -9.8 13.2Q-11.5 17.4 -10.6 24.3Q-8.9 18.3 -4.2 15.7Q0.9 12.3 7.4 15.7Q13.8 4.6 15.1 -2.3Q15.1 -3.1 14.7 -3.6Q14.2 -4.0 13.4 -3.6Q9.9 -1.4 6.5 1.6Q4.4 2.9 3.1 1.6Q2.7 1.2 2.7 -0.1Q3.1 -0.6 3.1 -1.0Q3.5 -2.3 5.2 -4.8Q5.7 -6.1 6.5 -7.4Q7.4 -8.7 10.8 -16.4Q10.4 -17.3 9.9 -17.3Q9.5 -17.3 9.1 -17.3Q6.9 -17.3 8.7 -18.1Q10.4 -18.1 11.7 -20.3Q12.1 -21.1 15.1 -21.1Q18.1 -20.7 17.2 -19.4Q14.2 -8.7 12.5 -6.1Q12.5 -5.7 13.8 -6.1Q15.1 -6.6 15.9 -6.6Q20.2 -6.6 19.8 -2.7Q18.9 4.2 10.4 17.9Q12.9 20.0 18.1 24.7Q20.7 28.2 33.9 38.5Q36.1 40.2 34.4 42.7Q30.5 44.5 28.8 42.3Q27.1 39.7 20.2 34.6Q20.2 35.0 19.8 34.2Q15.5 31.6 8.7 24.3Q7.4 23.0 7.4 22.6Q-3.8 34.2 -10.6 30.7Q-11.1 37.2 -14.1 39.7Q-16.6 39.7 -17.9 39.3Q-17.9 38.0 -19.2 37.2Q-21.4 36.3 -19.6 33.7Q-18.4 32.4 -17.9 27.3Q-18.4 24.7 -16.6 18.3Q-15.3 14.4 -14.9 8.9Q-14.9 7.2 -17.5 7.2Q-22.2 11.9 -32.5 20.9Q-34.2 22.6 -35.1 22.2Q-35.5 21.3 -33.4 19.2Q-31.2 17.4 -21.8 5.9Q-20.5 4.2 -17.5 0.3Q-8.5 -10.8 -3.8 -16.4Q-5.9 -16.0 -8.1 -14.7Q-18.4 -11.3 -22.2 -17.3Q-23.1 -18.1 -22.6 -18.6Q-22.2 -19.0 -21.4 -19.0Q-19.2 -18.6 -14.1 -20.7Q0.9 -27.1 9.5 -30.1Q9.1 -31.4 12.5 -31.0Q14.2 -30.6 15.5 -30.1Q16.4 -30.1 16.8 -30.1ZM3.9 4.2Q5.7 3.7 9.1 6.3Q11.7 8.9 7.8 11.4Q4.8 13.6 3.5 11.4Q2.7 8.4 1.8 6.7Q0.5 4.6 3.9 4.2ZM-0.8 17.4Q-6.8 17.9 -7.2 24.7Q-7.6 27.3 -5.1 26.4Q0.5 24.3 3.9 19.6Q1.8 18.3 -0.8 17.4Z"/><path transform="translate(66 166) rotate(-5)" d="M17.8 -62.9Q30.5 -63.6 33.2 -56.9Q35.2 -18.1 11.2 -7.4Q-4.2 -8.1 -6.2 -28.8Q-8.9 -30.8 -5.6 -32.8Q7.8 -42.2 14.5 -32.8Q15.8 -26.8 11.2 -27.5Q7.8 -26.8 5.1 -29.5Q2.5 -30.2 -1.5 -29.5Q-7.6 -26.8 3.1 -17.5Q6.5 -14.8 11.8 -18.8Q23.9 -30.8 22.5 -49.6Q21.9 -52.9 17.2 -52.9Q13.2 -51.6 6.5 -50.9Q0.5 -50.2 -9.6 -50.9Q-11.6 -50.9 -12.2 -51.6Q-12.2 -52.2 -10.2 -53.6Q3.8 -60.9 17.8 -62.9ZM-20.9 -45.6Q-12.9 -34.2 -8.9 -12.8Q-10.9 -7.4 -17.6 -8.8Q-31.0 -15.5 -27.6 -32.2Q-26.3 -39.5 -25.6 -44.9Q-24.3 -46.9 -20.9 -45.6ZM4.5 -2.8Q7.1 -6.1 13.2 -3.4Q13.2 1.3 27.2 3.9Q30.5 6.6 27.9 9.3Q25.9 9.9 24.5 11.3Q13.2 15.3 10.5 17.3Q8.5 23.3 11.2 27.3Q17.8 34.0 15.8 36.7Q14.5 42.0 9.2 45.4Q9.2 51.4 9.8 52.1Q19.9 51.4 21.9 52.1Q26.5 55.4 25.2 60.1Q23.9 60.8 18.5 60.8Q11.8 60.1 5.8 62.1Q-4.9 63.4 -10.9 62.8Q-13.6 62.8 -12.9 56.1Q-14.9 53.4 -10.9 51.4Q-7.6 50.1 -3.6 44.1Q-2.9 42.7 -6.9 38.7Q-10.9 37.4 -8.2 34.0Q-3.6 30.7 3.1 28.7Q3.1 24.7 3.1 20.6Q-22.9 29.3 -31.0 29.3Q-35.0 29.3 -32.3 18.0Q-30.3 10.6 -25.0 1.9Q-23.6 -0.1 -22.9 -0.1Q-22.3 -0.1 -22.9 1.9Q-24.3 4.6 -28.3 19.3Q-30.3 23.3 -10.9 15.3Q-9.6 15.3 -4.2 12.6Q1.1 9.9 3.1 9.3Q3.1 1.9 4.5 -2.8ZM1.8 36.7Q-1.5 37.4 -3.6 38.0Q-4.9 39.4 -3.6 40.0Q-2.2 42.7 -1.5 42.0Q0.5 40.0 1.8 36.7Z"/><path transform="translate(169 163) rotate(6)" d="M13.2 -46.5Q22.5 -46.9 24.5 -42.0Q26.0 -13.4 8.2 -5.5Q-3.1 -6.0 -4.6 -21.3Q-6.6 -22.8 -4.1 -24.2Q5.8 -31.2 10.7 -24.2Q11.7 -19.8 8.2 -20.3Q5.8 -19.8 3.8 -21.8Q1.8 -22.3 -1.1 -21.8Q-5.6 -19.8 2.3 -12.9Q4.8 -10.9 8.7 -13.9Q17.6 -22.8 16.6 -36.6Q16.1 -39.1 12.7 -39.1Q9.7 -38.1 4.8 -37.6Q0.3 -37.1 -7.1 -37.6Q-8.5 -37.6 -9.0 -38.1Q-9.0 -38.6 -7.6 -39.5Q2.8 -45.0 13.2 -46.5ZM-15.5 -33.6Q-9.5 -25.2 -6.6 -9.4Q-8.1 -5.5 -13.0 -6.5Q-22.9 -11.4 -20.4 -23.8Q-19.4 -29.2 -18.9 -33.1Q-17.9 -34.6 -15.5 -33.6ZM3.3 -2.0Q5.3 -4.5 9.7 -2.5Q9.7 0.9 20.1 2.9Q22.5 4.9 20.6 6.9Q19.1 7.3 18.1 8.3Q9.7 11.3 7.7 12.8Q6.3 17.2 8.2 20.2Q13.2 25.1 11.7 27.1Q10.7 31.0 6.8 33.5Q6.8 37.9 7.2 38.4Q14.7 37.9 16.1 38.4Q19.6 40.9 18.6 44.4Q17.6 44.9 13.7 44.9Q8.7 44.4 4.3 45.8Q-3.6 46.8 -8.1 46.3Q-10.0 46.3 -9.5 41.4Q-11.0 39.4 -8.1 37.9Q-5.6 37.0 -2.6 32.5Q-2.1 31.5 -5.1 28.6Q-8.1 27.6 -6.1 25.1Q-2.6 22.6 2.3 21.2Q2.3 18.2 2.3 15.2Q-16.9 21.7 -22.9 21.7Q-25.8 21.7 -23.8 13.3Q-22.4 7.8 -18.4 1.4Q-17.4 -0.1 -16.9 -0.1Q-16.4 -0.1 -16.9 1.4Q-17.9 3.4 -20.9 14.3Q-22.4 17.2 -8.1 11.3Q-7.1 11.3 -3.1 9.3Q0.8 7.3 2.3 6.9Q2.3 1.4 3.3 -2.0ZM1.3 27.1Q-1.1 27.6 -2.6 28.1Q-3.6 29.1 -2.6 29.6Q-1.6 31.5 -1.1 31.0Q0.3 29.6 1.3 27.1Z"/><path transform="translate(267 170) rotate(-3)" d="M-0.5 -44.8Q8.6 -39.2 7.1 -35.7Q5.0 -29.6 4.5 -24.5Q17.2 -30.6 23.3 -29.1Q27.9 -27.6 29.4 -24.5Q30.4 -21.5 28.9 -18.4Q24.3 -8.8 11.6 -10.3Q8.6 -10.3 7.6 -10.8Q7.1 -11.3 8.6 -12.3Q16.2 -19.4 18.2 -24.0Q18.8 -25.5 17.2 -25.5Q12.2 -24.5 5.6 -21.5Q4.0 -20.5 3.5 -19.4Q2.5 -14.9 2.0 -8.8Q1.0 -2.2 1.0 3.4Q0.5 4.4 1.5 4.4Q8.6 1.9 13.2 7.0Q16.2 11.0 13.2 13.6Q12.2 15.1 10.6 16.6Q8.6 19.2 7.6 21.7Q4.5 26.3 -0.5 30.3Q11.1 28.8 17.2 28.8Q26.4 29.8 25.4 37.4Q24.3 42.5 18.2 42.0Q2.0 43.0 -8.7 45.0Q-15.8 47.1 -17.8 40.0Q-20.3 35.9 -14.8 32.9Q-12.2 31.3 -10.2 28.3Q-9.7 27.3 -10.7 26.3Q-12.7 24.2 -16.3 22.7Q-19.3 21.2 -17.3 17.6Q-15.3 13.1 -7.1 8.5Q-6.1 7.5 -6.1 6.0Q-6.1 3.4 -6.1 -3.2Q-5.6 -8.8 -5.6 -11.3Q-7.1 -9.8 -9.2 -7.2Q-11.2 -5.2 -11.7 -4.7Q-22.9 7.0 -28.5 -3.2Q-32.5 -12.3 -24.4 -22.0Q-23.4 -23.5 -21.9 -23.0Q-20.9 -22.5 -20.3 -21.0Q-20.3 -14.9 -21.4 -12.8Q-21.9 -11.3 -21.9 -11.3Q-21.4 -10.8 -20.3 -11.3Q-10.2 -15.4 -6.1 -18.4Q-4.6 -18.9 -4.6 -21.5Q-5.1 -37.7 -4.1 -42.3Q-4.1 -44.8 -3.1 -45.3Q-2.6 -45.8 -0.5 -44.8ZM-7.1 19.2Q-9.7 19.7 -12.2 18.6Q-13.7 19.2 -13.2 19.7Q-12.7 21.7 -9.7 25.2Q-9.2 26.3 -8.7 26.3Q-8.2 26.8 -7.7 25.8Q-5.6 24.2 -6.1 19.7Q-6.1 19.2 -6.6 19.2Q-7.1 19.2 -7.1 19.2Z"/><path transform="translate(366 144) rotate(2)" d="M-6.1 -61.0Q5.6 -58.2 1.5 -42.3Q-3.4 -25.1 -3.4 -0.9Q-4.1 4.6 -4.1 10.8Q-4.7 17.1 -5.4 21.9Q16.0 23.3 25.6 28.1Q39.5 35.7 46.4 54.4Q42.9 62.7 37.4 60.6Q35.3 59.2 31.2 53.7Q29.8 52.3 29.1 50.9Q23.6 43.3 16.0 38.5Q2.2 31.6 -5.4 24.0Q-8.2 35.7 -11.7 39.9Q-20.6 50.2 -32.4 53.7Q-39.3 55.1 -44.1 58.5Q-46.2 59.2 -46.2 58.5Q-46.9 57.8 -44.8 56.4Q-27.5 43.3 -19.3 29.5Q-14.4 15.7 -12.3 -10.6Q-13.0 -16.8 -13.0 -23.0Q-13.0 -29.2 -11.7 -36.1Q-10.3 -43.7 -10.3 -55.5Q-11.7 -61.0 -6.1 -61.0ZM15.3 -32.0Q22.2 -32.7 30.5 -29.2Q33.9 -20.9 27.0 -18.2Q26.3 -18.2 25.6 -17.5Q24.3 -16.8 24.3 -17.5Q23.6 -16.1 20.8 -15.4Q18.0 -14.7 12.5 -15.4Q10.4 -15.4 9.8 -16.1Q9.8 -16.8 11.1 -18.2Q20.1 -28.5 12.5 -29.9Q9.1 -30.6 15.3 -32.0ZM-37.9 -16.8Q-35.1 -19.6 -33.1 -16.1Q-31.0 -11.3 -29.6 -11.3Q-28.9 -11.3 -24.8 -13.3Q-23.4 -14.7 -22.0 -15.4Q-20.6 -16.1 -21.3 -14.7Q-25.5 -10.6 -24.8 -8.5Q-23.4 -5.7 -24.8 -3.0Q-25.5 1.2 -25.5 1.9Q-26.2 5.3 -29.6 6.7Q-37.9 8.1 -42.7 -3.7Q-44.8 -9.2 -37.9 -16.8Z"/><path transform="translate(456 148) rotate(-7)" d="M5.1 -51.4Q8.2 -51.4 14.9 -41.6Q15.4 -40.0 18.0 -41.1Q20.6 -41.6 24.3 -38.5Q24.8 -35.4 23.2 -34.8Q-0.1 -24.5 -10.0 -23.9Q-11.5 -22.9 -12.1 -21.9Q-15.2 -16.2 -20.4 -2.1Q-21.9 1.5 -23.0 4.1Q-23.5 5.6 -21.9 5.6Q-16.7 5.1 -10.0 1.5Q-6.4 -0.1 -1.2 -1.6Q0.9 -2.1 0.9 -4.2Q0.9 -4.7 0.9 -6.3Q0.9 -16.2 3.5 -20.3Q7.1 -21.9 9.2 -17.7Q8.7 -16.2 10.3 -15.6Q11.3 -15.1 12.3 -13.6Q12.3 -10.4 16.0 -9.4Q20.1 -9.4 21.2 -5.8Q20.1 -3.7 15.4 -0.6Q13.4 0.5 10.3 1.5Q6.6 3.0 5.1 3.6Q5.1 9.3 5.1 16.5Q5.1 18.1 5.6 18.1Q6.1 17.6 6.6 17.6Q16.5 16.0 24.3 15.5Q29.5 16.0 30.5 19.7Q30.0 22.8 26.3 23.3Q16.5 23.3 13.9 23.8Q10.3 23.8 7.1 24.3Q5.1 24.3 5.6 25.9Q4.5 33.2 5.6 39.9Q5.6 44.6 5.1 47.7Q2.5 54.4 -3.2 49.2Q-3.8 48.7 -4.3 48.2Q-9.5 43.5 -13.6 42.0Q-15.7 40.4 -13.1 40.9Q-1.7 44.1 -1.7 41.5Q-1.2 34.7 -0.6 26.9Q-1.2 25.9 -1.7 25.9Q-14.7 30.6 -19.9 31.6Q-22.4 32.1 -24.5 32.6Q-26.6 33.2 -27.6 30.6Q-28.2 30.0 -25.6 28.0Q-24.0 27.4 -16.2 24.8Q-12.6 22.8 -2.2 19.7Q-0.6 19.7 -0.6 18.6Q-0.1 15.0 -0.1 6.2Q-1.2 6.2 -9.5 9.8Q-19.3 14.5 -27.6 13.4Q-29.2 9.3 -27.6 4.1Q-23.0 -9.4 -17.3 -22.9Q-26.6 -22.9 -30.2 -24.5Q-31.3 -26.0 -28.2 -28.6Q-23.5 -28.6 -11.5 -32.2Q-8.4 -39.5 -2.7 -47.3Q1.4 -52.0 5.1 -51.4ZM5.6 -43.1Q1.4 -43.1 -4.3 -35.4Q-4.8 -34.3 -3.8 -34.8Q1.9 -35.4 8.7 -38.5Q7.7 -40.0 5.6 -43.1ZM8.7 -13.0Q5.1 -13.0 5.6 -5.8Q5.6 -4.7 6.6 -5.3Q8.2 -6.3 9.7 -6.8Q10.8 -7.3 10.8 -9.4Q9.2 -12.5 8.7 -13.0Z"/><path transform="translate(554 142) rotate(4)" d="M14.3 -46.2Q28.3 -47.8 35.5 -41.1Q44.4 -33.9 43.9 -21.1Q43.9 1.8 42.8 12.9Q41.6 24.6 37.7 31.9Q28.3 45.8 17.1 46.4Q-13.0 48.0 -25.2 30.7Q-28.6 26.8 -24.1 29.6Q-10.7 40.8 16.6 40.2Q26.0 39.1 32.7 24.6Q40.5 7.9 33.3 -27.8Q30.5 -40.6 14.9 -40.0Q0.4 -38.4 -26.4 -27.2Q-28.6 -26.7 -26.9 -28.3Q-4.6 -45.1 14.3 -46.2ZM-33.6 -29.4Q-33.6 -28.3 -33.6 -26.7Q-33.0 -22.2 -31.9 -20.0Q-31.4 -14.4 -33.6 -7.7Q-34.7 -3.3 -34.7 5.1Q-34.7 12.9 -33.6 16.3Q-33.6 18.5 -33.0 20.7Q-31.4 29.6 -31.4 32.4Q-32.5 38.5 -35.3 37.4Q-41.4 30.7 -42.5 25.7Q-45.3 17.4 -42.5 2.3Q-40.8 -6.0 -41.4 -8.3Q-43.1 -13.3 -36.9 -26.7Q-34.7 -31.7 -33.6 -29.4ZM9.3 -20.0Q17.7 -20.0 17.7 -9.9Q17.7 -4.4 9.3 5.7Q8.8 6.8 9.9 6.2Q17.1 5.1 18.8 7.3Q19.9 9.6 18.2 10.7Q15.4 11.8 13.8 13.5Q9.9 17.4 7.1 19.0Q4.9 20.7 6.0 18.5Q8.2 16.3 11.0 11.2Q11.0 10.1 9.9 10.7Q8.8 11.2 6.5 11.8Q4.3 12.9 2.1 12.9Q-1.8 12.9 -0.7 6.2Q10.4 -4.9 9.9 -12.7Q9.9 -15.0 7.6 -15.0Q1.0 -12.7 -6.8 -4.4Q-9.1 -1.6 -8.0 7.9Q-8.0 11.8 -9.6 12.4Q-13.5 14.0 -15.2 5.1Q-15.8 2.9 -15.8 -3.3Q-15.2 -9.9 -14.1 -17.2Q-14.1 -17.7 -13.5 -18.3Q-13.0 -18.9 -12.4 -18.3Q-10.2 -13.3 -9.6 -9.4Q-9.6 -7.7 -8.5 -9.4Q-1.8 -16.6 9.3 -20.0Z"/><path transform="translate(656 130) rotate(-5)" d="M5.8 -47.5Q5.2 -46.3 7.0 -46.9Q25.1 -49.4 34.1 -45.7Q46.7 -41.5 43.1 -36.1Q41.9 -31.3 32.9 -29.5Q31.7 -28.9 31.1 -28.9Q26.3 -27.7 23.9 -26.5Q20.2 -24.7 19.6 -24.7Q18.4 -24.7 20.8 -27.1Q26.9 -32.5 28.1 -36.1Q28.1 -36.7 28.1 -36.7Q29.3 -38.5 27.5 -39.7Q24.5 -40.3 21.4 -39.7Q0.4 -36.7 -16.5 -30.7Q-21.3 -28.3 -27.3 -27.7Q-28.5 -27.7 -29.1 -27.7Q-32.1 -27.7 -32.7 -21.1Q-33.3 -15.0 -37.6 -14.4Q-42.4 -13.2 -43.6 -18.0Q-44.8 -25.9 -41.8 -30.1Q-38.8 -34.9 -35.8 -39.7Q-33.3 -42.7 -29.7 -36.7Q-29.1 -34.3 -26.1 -34.9Q-15.3 -40.9 -6.3 -43.3Q-13.5 -42.7 -11.7 -45.1Q-7.5 -47.5 -6.9 -50.0Q-6.9 -53.6 -9.3 -55.4Q-9.9 -56.0 -9.9 -56.6Q-15.3 -60.2 -10.5 -62.0Q5.8 -62.0 5.8 -47.5ZM-0.8 -21.1Q0.4 -21.7 3.4 -20.5Q4.0 -20.5 5.2 -20.5Q8.8 -18.6 7.0 -17.4Q6.4 -16.8 5.8 -16.2Q3.4 -15.0 2.2 -13.8Q-2.0 -10.8 -6.3 -7.8Q-14.7 -2.4 -23.7 6.6Q-24.9 7.9 -23.1 7.9Q-5.0 5.4 2.2 17.5Q2.2 18.1 2.2 18.1Q2.2 18.1 2.8 17.5Q8.2 10.3 10.0 3.6Q11.2 -1.2 16.0 -1.2Q23.3 -1.2 21.4 3.0Q16.6 15.7 5.2 25.9Q4.0 27.1 4.6 28.3Q25.7 27.7 32.3 34.9Q37.1 44.0 22.7 47.0Q19.6 47.6 19.0 47.0Q18.4 46.4 19.6 45.2Q28.7 37.4 5.8 28.9Q4.0 29.5 3.4 30.1Q1.0 56.0 -8.1 59.0Q-15.3 63.9 -20.7 60.8Q-30.3 57.2 -34.6 53.0Q-38.2 47.6 -35.2 44.0Q-30.3 38.0 -27.9 31.9Q-27.9 29.5 -28.5 31.3Q-38.2 47.6 -40.6 41.6Q-44.2 38.6 -40.6 34.3Q-34.6 27.7 -32.1 18.7Q-32.7 16.9 -33.3 17.5Q-38.2 20.5 -39.4 18.1Q-40.0 15.7 -35.2 11.5Q-30.3 8.5 -14.7 -7.8Q-14.1 -9.0 -15.9 -8.4Q-24.9 -6.6 -28.5 -8.4Q-31.5 -10.2 -29.1 -10.8Q-25.5 -11.4 -18.9 -14.4Q-10.5 -18.0 -5.6 -19.2Q-1.4 -20.5 -0.8 -21.1ZM-17.7 12.7Q-22.5 12.7 -27.9 15.7Q-26.7 18.7 -26.1 21.1Q-26.1 22.3 -25.5 22.3Q-25.5 21.7 -24.9 21.7Q-17.7 17.5 -17.7 22.3Q-19.5 41.0 -32.1 45.8Q-32.7 46.4 -33.3 46.4Q-34.6 46.4 -32.7 47.0Q-27.9 54.2 -17.7 54.2Q-14.1 56.0 -12.3 50.6Q-4.4 27.1 -10.5 16.9Q-14.1 12.7 -17.7 12.7Z"/>
+ <path d="M189 65Q212 53 192 76L184 79Q192 70 189 65Z"/>
+ </g>
+ <g fill="#ffdf9c"><use href="#polestar" transform="translate(282 51) scale(.68)"/><use href="#polestar" transform="translate(601 31) scale(.5)"/><use href="#polestar" transform="translate(626 19) scale(.23)"/><use href="#polestar" transform="translate(544 221) scale(.48)"/>
+ <path d="M225 86Q385 7 557 42Q383 14 225 86M305 239Q504 212 634 213Q477 218 305 239"/>
+ <circle cx="372" cy="21" r="2.3"/><circle cx="171" cy="231" r="1.6"/><circle cx="661" cy="39" r="2"/>
+ </g></svg></h1>
+      <p class="gate-subtitle" lang="en">When Stars Ride Home</p>
+      <button id="ignite" class="ignite" disabled><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 5q8-4 16 0v14H6V5zm1 7h14M5 24l5-5m13 5-5-5M8 22h12M14 5v7"/><circle cx="10" cy="15.5" r="1"/><circle cx="18" cy="15.5" r="1"/></svg><span>正在准备星河…</span><b>NO. 2026</b></button>
+      <button id="homeStart"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 14v-3a7 7 0 1 1 14 0v3m-13 0c-2 1-4 5-4 7l4-2m12-5c2 1 4 5 4 7l-4-2M7 20c0-5 3-7 6-7s6 2 6 7v2H7zM11 10l2 2 2-2-2-1z"/><circle cx="10" cy="8" r=".6"/><circle cx="16" cy="8" r=".6"/></svg><span>闪现回家<small>Go Home</small></span></button>
+      <button id="townStart"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="m1 14 8-8 8 8m-13-3v11h10V11M8 22v-6h3v6m5-12 3-7 5 11h-2l3 5h-8m3 0v3"/></svg><span>漫游小镇<small>Explore Town</small></span></button>
+    </section>
+    <div id="dedication" aria-hidden="true">Merry Christmas<small>今夜，星星坐火车回家　·　2026</small></div>
+    <div id="giftField" hidden inert></div>
+    <div id="roomHits" class="room-frame" role="group" aria-label="探索客厅里的物件" inert></div>
+    <div id="homeKeepsakes" class="room-frame"></div>
+    <div id="deskPlane" class="room-frame"><button id="foldedPlane" aria-label="放飞窗台上的纸飞机 · Launch the paper plane" title="纸飞机 · Paper plane"><canvas width="212" height="116"></canvas></button></div>
+    <button id="wishOrnament" hidden aria-label="读树上的 2027 愿望信 · Read your wish"><i></i><span><b>2027</b></span></button>
+    <div id="winterYard" aria-label="霜铃圣诞镇立体场景"></div><div id="yardHits" aria-label="圣诞镇里的物件"></div>
+    <canvas id="planeFilm" tabindex="0" aria-label="纸飞机驾驶区 · Arrow keys to steer, Shift to look, Space to hover"></canvas>
+    <section id="yardLegend" hidden><p>FROSTBELL · 2026</p><h2>霜铃圣诞镇</h2></section>
+    <section id="pilotLog" hidden><p>AIR POST <i>✦</i> 2026</p><h2 id="legEnglish" lang="en"></h2><span id="legChinese"></span><div><i id="routeProgress"></i></div><button id="flightListen" aria-label="听本段英文导览">听导览 <span lang="en">Listen</span></button></section>
+    <div id="exploreBar" hidden><button id="yardWide">全景 <small>Wide view</small></button><button id="yardFly">纸飞机 <small>Take off</small></button><button id="yardDisplay">摆礼物 <small>Decorate</small></button><button id="yardCamera">手势 <small>Camera</small></button><button id="yardHome">回屋 <small>Home</small></button></div>
+    <div id="pilotBar" hidden><button id="pilotPause" aria-pressed="false">悬停 <small>Hover</small></button><button id="pilotView" aria-pressed="false">侧后视角 <small>Side view</small></button><button id="pilotCamera">手势 <small>Camera</small></button><button id="pilotLand">降落 <small>Land here</small></button></div>
+    <p id="pilotHint" hidden>移动指尖掌舵，捏住环顾，握拳悬停。<span lang="en">Steer · Look · Hover</span></p>
+    <div id="roomNav" aria-label="客厅视角" hidden><button data-pan="0">炉边</button><button data-pan=".5" aria-pressed="true">树下</button><button data-pan="1">餐桌</button></div>
+    <div id="railControls" hidden><button id="trainWhistle">鸣笛</button><button id="trainFollow" aria-pressed="false">跟车镜头</button><button id="trainPace" aria-pressed="false">加一档</button><button id="trainPark">到站停车</button><button id="trainFold" aria-label="收起列车操作" title="收起">×</button></div>
+    <div id="discoveryLine" role="status"></div>
+    <button id="iceWish" hidden aria-label="我的水晶雪花 · My snowflake" title="重画雪花"><img alt=""></button>
+    <section id="magicStage" hidden aria-label="星光魔法车票">
+      <canvas id="magicFire" aria-hidden="true"></canvas><canvas id="magicInk" aria-hidden="true"></canvas>
+      <div id="spellTop"><button id="magicBack">‹　魔法车票</button><button id="magicHand">开启手势</button><button id="magicExit" aria-label="退出魔法">×</button></div>
+      <div id="spellWords"><span id="spellTag" lang="en"></span><h2 id="spellTitle"></h2><p id="spellHint" role="status"></p></div>
+      <div id="spellTargets"></div>
+      <div id="spellControls"></div>
+    </section>
+    <div class="pointer" id="reticle" hidden></div>
+    <aside id="cameraView" hidden>
+      <div class="feed"><video muted playsinline id="video"></video><canvas id="bones" width="320" height="240"></canvas></div>
+      <span id="handStatus" role="status">等待手掌进入画面</span>
+    </aside>
+    <div class="toast" role="status" id="toast" hidden></div>
+    <small id="signature">Copyright © 柱子AI · 2026</small>
+    <footer inert>
+      <div class="switch" aria-label="切换场景">
+        <button id="tree" aria-pressed="true"><svg><use href="#i-tree"/></svg>圣诞树</button>
+        <button id="galaxy" aria-pressed="false"><svg><use href="#i-orbit"/></svg>星河</button>
+        <button id="courtyard" title="去霜铃圣诞镇 · Explore Town"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 12 6-6 5 5m1-5 3-4 5 8h-3l3 4h-4v7m-13-1v-8l3-3 4 4v7zm2.6 0v-4h2.4v4"/></svg>小镇</button>
+      </div>
+      <div class="intro-actions">
+        <button id="magic" class="btn" title="魔法车票 · Magic Ticket"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 21-1-1 11-11 2 2-11 11Zm10-18 .9 2.8L18 7l-3.1 1L14 11l-1.1-3L10 7l2.9-1.2ZM5 6v6m-3-3h6m11 4v6m-3-3h6"/></svg><span>魔法<b>车票</b></span><small>0/3</small></button>
+        <button id="camera" class="btn gold"><svg><use href="#i-cam"/></svg><span>开启手势</span></button>
+        <button id="paperTrip" class="btn subtle" title="放飞纸飞机 · Paper plane"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 11 20-8-5 18-6-7-5 4 1-6zM7 12 22 3 11 14"/></svg>纸飞机</button>
+        <button id="import" class="btn subtle"><svg><use href="#i-image"/></svg>添加照片</button>
+      </div>
+      <span class="mouse-tip" id="sceneTip">拖动旋转</span>
+      <span class="cam-status" id="camStatus"><i></i><span>摄像头未开启</span></span>
+      <div class="footer-end"><button id="roomBook" class="text-btn" aria-label="打开客厅发现手册"><svg><use href="#i-star"/></svg>发现手册 <span id="roomCount"></span></button><span class="divider"></span><button id="album" class="text-btn"><svg><use href="#i-image"/></svg>照片夹 <span id="count">00</span></button><span class="divider"></span><button id="help" class="text-btn" aria-label="手势指南"><svg><use href="#i-help"/></svg><span>手势指南</span></button></div>
+    </footer>
+  </main>
+  <input type="file" id="files" accept="image/*" multiple hidden>
+  <dialog id="recordsDlg" class="panel" aria-labelledby="recordTitle"><button class="dismiss" aria-label="关闭选曲">×</button>
+    <h2 id="recordTitle">冬夜唱片柜</h2><p id="recordNow" aria-live="polite"></p>
+    <label for="recordPlace">给哪个场景选曲？ <span lang="en">Choose a scene</span></label>
+    <select id="recordPlace"></select><div id="recordList"></div><p id="recordDefault"></p></dialog>
+  <dialog id="magicBook" class="panel" aria-labelledby="ticketTitle">
+    <button class="dismiss" aria-label="关闭魔法车票">×</button>
+    <div class="ticket-edge">THE NORTHBOUND　 ✦　 NO. 2026</div>
+    <h2 id="ticketTitle">星光魔法车票</h2>
+    <p id="stampCount" role="status"></p>
+    <div id="stampRows">
+      <button data-stamp="0"><svg viewBox="0 0 48 48"><path d="M7 27 40 9 31 38 22 29 15 35 16 27 40 9 22 29l-6-2Z"/><circle cx="7" cy="27" r="2"/><circle cx="40" cy="9" r="2"/><circle cx="31" cy="38" r="2"/><path d="M11 7v8m-4-4h8M38 29v6m-3-3h6"/></svg><span>星星连成画<small>Connect the Stars</small></span><i>01</i></button>
+      <button data-stamp="1"><svg viewBox="0 0 48 48"><path d="M8 35C18 25 7 12 24 10c17 2 6 15 16 25ZM20 35a4 5 0 0 0 8 0M13 29H35M18 22q0-5 4-6M6 13l-3 7M42 13l3 7"/><circle cx="24" cy="7" r="3"/></svg><span>铃铛小乐队<small>Jingle Bells</small></span><i>02</i></button>
+      <button data-stamp="2"><svg viewBox="0 0 48 48"><path id="snowBranch" d="M24 4v40M19 9l5 5 5-5M19 39l5-5 5 5"/><use href="#snowBranch" transform="rotate(60 24 24)"/><use href="#snowBranch" transform="rotate(-60 24 24)"/><path d="M24 17l6 3.5v7L24 31l-6-3.5v-7Z"/></svg><span>指尖造雪<small>Make a Snowflake</small></span><i>03</i></button>
+    </div>
+    <div class="ticket-tear"></div>
+    <button id="snowFinale" disabled>雪花焰火秀 <small>Snowfall Express</small></button>
+  </dialog>
+  <dialog id="guideDlg" class="panel">
+    <button aria-label="关闭" class="icon-btn dismiss"><svg><use href="#i-close"/></svg></button>
+    <h2>手势指南</h2><p class="panel-intro">小镇里用方向键或 WASD 散步，Q、E 环视，C 回正，R 换雪橇，M 打开地图，F 互动。轻推摇杆慢走，推到底加速。按住鼠标左键或右键拖动环视，滚轮拉近拉远。按 V 开启鼠标环视，Esc 退出。平板用右手滑动、双指缩放，松开保持角度。</p>
+    <p class="panel-intro">点一栋木屋，小企鹅会一路走进去。也可以点「手作小屋」选作品，在门边按回车就能进屋。成品能收进背包，或带回家。把小火车和姜饼人一起摆出来，再点「跟车镜头」试试。</p>
+    <p class="panel-intro">开启手势后，将一只手放在摄像头前，保持动作片刻。</p>
+    <dl><dt>食指划过</dt><dd>拂过枝头，看星尘沿指尖打旋，听高低不同的铃音。也可以用鼠标轻扫。</dd><dt>张开手掌</dt><dd>让树枝与照片散成星河。</dd><dt>握拳</dt><dd>让星光回到树上，也能收起放大的照片。</dd><dt>捏合指尖</dt><dd>用食指瞄准照片或客厅里的物件，捏合可以放大照片、唤醒玩具或点亮炉火。</dd></dl>
+    <h3>魔法车票 <small lang="en">Magic Ticket</small></h3>
+    <dl><dt>指尖停留</dt><dd>在金星或铃铛上停一下，就能连线、奏乐。伸出食指在冰盘里画雪花，握拳退出。</dd><dt>捏合三次</dt><dd>在星河的空白处捏合三次，召唤流星雨。用鼠标或触屏轻点也可以。</dd></dl>
+    <h3>任务路线 <small lang="en">Star Route</small></h3><p>点右侧的绿色印章，可以选择下一站，也可以让小企鹅带路。每完成一章，都有一份大礼等你来拆。</p>
+    <h3>纸飞机 <small lang="en">Pilot school</small></h3>
+    <dl><dt>指尖掌舵</dt><dd>向左右移动来转向，上抬爬升。<small lang="en">Point to steer. Lift to climb.</small></dd><dt>捏住环顾</dt><dd>捏住后移动手，镜头跟着环顾。松开，继续掌舵。<small lang="en">Pinch and move to look around.</small></dd><dt>握拳悬停</dt><dd>握拳停车看风景，再握一次继续。<small lang="en">Make a fist to hover or resume.</small></dd></dl>
+    <p class="panel-note">鼠标或触屏拖动可操纵航向，「侧后视角」可换镜位。键盘方向键或 WASD 掌舵，按住 Shift 转动视角，空格悬停。<small lang="en">Drag to steer. Hold Shift to look. Space to hover.</small></p>
+    <p class="panel-note">也可以拖动旋转、点击照片，或用下方按钮切换场景。摄像头画面只在本机处理。</p>
+  </dialog>
+  <dialog id="albumDlg" class="panel">
+    <button aria-label="关闭" class="icon-btn dismiss"><svg><use href="#i-close"/></svg></button>
+    <h2 id="albumTitle">我的照片夹</h2>
+    <p id="albumNote" class="panel-intro"></p><div id="grid"></div>
+    <button id="albumImport" class="btn gold"><svg><use href="#i-image"/></svg>添加照片</button>
+  </dialog>
+  <dialog id="roomGuide" class="panel" aria-labelledby="roomTitle"><button class="icon-btn dismiss" aria-label="关闭发现手册"><svg><use href="#i-close"/></svg></button><h2 id="roomTitle">客厅发现手册</h2><p id="roomProgress"></p><div class="book-tools"><button id="openGifts">拆礼物 <small>Unwrap</small></button><button id="homeDisplay">摆礼物 <small>Decorate</small></button><button id="writeWish">愿望信 <small>Write a wish</small></button></div><div id="roomIndex"></div><button class="btn gold" id="roomEncore" hidden>再看星光合奏</button></dialog>
+  <button id="giftBook" hidden>打开礼物簿 <span id="giftCount"></span></button>
+
+  <dialog id="treasureDlg" aria-labelledby="treasureTitle">
+    <canvas id="giftFX" aria-hidden="true"></canvas>
+    <button class="close-treasure icon-btn" id="putAway" aria-label="回到树下"><svg><use href="#i-close"/></svg></button>
+    <button class="text-btn vault-record" data-record-cabinet>♫ 选曲 <small>Music</small></button>
+    <div id="treasureStage">
+      <p class="gift-eyebrow" id="giftMonth"></p>
+      <button id="treasureObject" aria-label="触发礼物彩蛋"><img alt="" id="treasureImg"></button>
+      <h2 id="treasureTitle"></h2><p id="giftEnglish" lang="en"></p><p id="treasureStory"></p>
+      <form id="wishForm" hidden><label for="wishText">写给 2027 的一句话</label><input id="wishText" maxlength="80" placeholder="把愿望留在这台设备上" autocomplete="off"></form>
+      <div class="treasure-actions"><button id="giftAction" class="btn gold"></button><button id="displayGift" class="btn subtle">摆放 · Place</button><button id="giftListen" class="btn subtle">听英语 · Listen</button><button id="backToTree" class="btn subtle">收好 · Close</button></div>
+    </div>
+  </dialog>
+
+
+  <dialog id="resetDlg" class="panel field-book" aria-labelledby="resetTitle"><button class="icon-btn dismiss" aria-label="取消重置"><svg><use href="#i-close"/></svg></button><p class="book-kicker">A FRESH START</p><h2 id="resetTitle">从头再玩一次？</h2><p>将清空本浏览器中的积分、成就、装扮、玩具、空投进度、复习记录、手作背包、伙伴、探索记录和 2027 愿望信，回到银河开场。</p><p lang="en">Start a new adventure. Your photos stay unless you choose the box below.</p><label class="photo-reset"><input type="checkbox" id="resetPhotos"> 同时清空浏览器里导入的照片</label><div class="book-tools"><button id="cancelReset">继续玩 <small>Keep playing</small></button><button id="confirmReset">确认重置 <small>Start over</small></button></div><p id="resetStatus" role="status"></p></dialog>
+  <dialog id="viewer" aria-label="照片大图">
+    <div class="view-controls"><button id="closeView" class="icon-btn" aria-label="收起照片"><svg><use href="#i-close"/></svg></button></div>
+    <figure><img id="bigPhoto" alt="选中的年度照片"></figure>
+    <div id="sampleNote" hidden>示例照片　<button id="replaceSamples">换成我的照片</button></div>
+    <nav aria-label="浏览照片"><button id="prev" class="icon-btn" aria-label="上一张"><svg><use href="#i-left"/></svg></button><span id="position"></span><button id="next" class="icon-btn" aria-label="下一张"><svg><use href="#i-right"/></svg></button></nav>
+  </dialog>
+  <script type="module" src="app.js?v=frostpost"></script>
+  <script>if(location.protocol==='file:')location.replace(new URL('../今夜，星星坐火车回家.html',location.href))</script>
+</body>
+</html>
