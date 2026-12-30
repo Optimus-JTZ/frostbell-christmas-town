@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="64" viewBox="0 0 236 64">
+<title>在线游玩 · PLAY IN BROWSER</title>
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#b34035"/><stop offset="1" stop-color="#8e2026"/></linearGradient></defs>
+<path d="M10 1h216q8 0 8 8v16a7 7 0 0 0 0 14v16q0 8-8 8H10q-8 0-8-8V39a7 7 0 0 0 0-14V9q0-8 8-8Z" fill="url(#bg)" stroke="#ffe2a8" stroke-width="1.6"/>
+<g fill="none" stroke="#ffe2a8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 5h216q4 0 4 4v13q-13 10 0 20v13q0 4-4 4H10q-4 0-4-4V42q13-10 0-20V9q0-4 4-4Z" opacity=".45"/>
+<path d="M61 7v50M188 7v50" stroke-dasharray="2 4" opacity=".7"/>
+<g transform="translate(12 7)" stroke-width="2.1"><path d="M12 32h26v5H12zM17 32V21h13v11M15 21h17M19 25h6M30 25h6l2 7M35 25v-5m-2 0h4M10 37h30M15 41h20"/><circle cx="19" cy="37" r="2.8"/><circle cx="32" cy="37" r="2.8"/><path d="M34 15c-3.5 0-3.5-4-7-4m-6 4h5" stroke-width="1.6"/></g>
+<g stroke-width="2.1"><path d="M204 36l11-11m-9 0h9v9"/></g>
+</g>
+<text x="125" y="32" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" font-size="20" letter-spacing="2.2" fill="#fff9e9">在线游玩</text>
+<text x="124.5" y="47" text-anchor="middle" font-family="Verdana,Arial,sans-serif" font-size="9.2" font-weight="bold" letter-spacing="1.1" fill="#ffe2a8">PLAY IN BROWSER</text>
+</svg>

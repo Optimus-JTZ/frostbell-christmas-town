@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="64" viewBox="0 0 236 64">
+<title>下载源码 · DOWNLOAD ZIP</title>
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#164457"/><stop offset="1" stop-color="#0b2a41"/></linearGradient></defs>
+<path d="M10 1h216q8 0 8 8v16a7 7 0 0 0 0 14v16q0 8-8 8H10q-8 0-8-8V39a7 7 0 0 0 0-14V9q0-8 8-8Z" fill="url(#bg)" stroke="#a8dddd" stroke-width="1.6"/>
+<g fill="none" stroke="#a8dddd" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 5h216q4 0 4 4v13q-13 10 0 20v13q0 4-4 4H10q-4 0-4-4V42q13-10 0-20V9q0-4 4-4Z" opacity=".45"/>
+<path d="M61 7v50M188 7v50" stroke-dasharray="2 4" opacity=".7"/>
+<g transform="translate(12 7)" stroke-width="2.1"><path d="m16 17-7 8 7 8m18-16 7 8-7 8M28 12l-6 26M10 41h30" stroke-width="2.6"/></g>
+<g stroke-width="2.1"><path d="M210 21v14m-5-5 5 5 5-5m-12 10h14"/></g>
+</g>
+<text x="125" y="32" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" font-size="20" letter-spacing="2.2" fill="#fff9e9">下载源码</text>
+<text x="124.5" y="47" text-anchor="middle" font-family="Verdana,Arial,sans-serif" font-size="9.2" font-weight="bold" letter-spacing="1.1" fill="#a8dddd">DOWNLOAD ZIP</text>
+</svg>
