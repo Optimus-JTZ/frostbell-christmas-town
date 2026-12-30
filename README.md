@@ -2,9 +2,29 @@
 
 [正式游戏](https://fach93az.qwenwork.host/) · [下载备份](https://github.com/Optimus-JTZ/frostbell-christmas-town/releases) · [下载整个源码仓库](https://github.com/Optimus-JTZ/frostbell-christmas-town/archive/refs/heads/main.zip)
 
-2026 年 12 月 30 日的私有开发备份。游戏发布在千问办公，源码、建模和制作文档保存在此。Copyright © 柱子AI · 2026。
+一款支持键盘、触屏和摄像头手势的 3D 圣诞探索游戏。搭上星光号，和小企鹅一起逛小镇，做姜饼人、拼火车、乘纸飞机旅行。模型使用 Blender 制作，网页端以 Three.js 渲染。
 
-## 重装后重新打开
+**原创代码采用 [MIT 许可证](LICENSE)，允许商业使用和修改，须保留版权与许可声明。** 音乐、美术、角色、3D 模型等素材不包含在 MIT 授权内，第三方内容按各自许可使用。详见 [许可与署名](NOTICE.md)。
+
+## 阅读和运行源码
+
+从 [src/app.js](src/app.js) 进入游戏，查看 [场景与镜头](src/town-walk.js)、[小屋漫游](src/lodge-walk.js)、[手势](src/hands.js)、[棋类规则](src/board-rules.js) 或 [任务路线](src/star-route.js)。
+
+下载仓库并解压后，用 Python 3.11 或更高版本在仓库根目录运行以下命令。
+
+```bash
+python dev.py
+```
+
+在浏览器打开 [本机预览](http://127.0.0.1:8080/)。修改 `src/` 后刷新即可。端口冲突时使用 `python dev.py --port 8090`。不需要安装 npm 依赖，服务器仅监听本机。它会将 01 至 05 号分包里的资源解压到临时目录，退出时清理。第三方组件和模型数据仍放在资源包中。
+
+## 还原完整制作工程
+
+[下载与恢复指南](下载与恢复.md) · [发布版、旧版、画册和截图](https://github.com/Optimus-JTZ/frostbell-christmas-town/releases/tag/v2026.12.30)
+
+`restore.py` 还原的是 2026 年 12 月 30 日的开发快照。要调试当前分支的源码，请使用上面的 `dev.py`。
+
+### 从备份还原
 
 1. **找回源码**　点绿色的 **Code → Download ZIP**，将仓库解压到本机，例如 `D:\Games`。保持所有编号压缩包位于同一目录。
 2. **还原目录**　安装 Python 3.12，在 `restore.py` 所在目录打开 PowerShell，依次运行下方命令。还原脚本只读本地压缩包，核对 SHA-256 后解压，不会静默覆盖已修改的源码。
